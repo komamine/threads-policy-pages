@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Threads OAuth Callback</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+        background: #f5f7fb;
+        color: #152033;
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 20px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(21, 32, 51, 0.08);
+        padding: 28px 24px;
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      code, textarea {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 160px;
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid #d9e0eb;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+
+      .status {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #eef4ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Threads OAuth Callback</h1>
+        <p>このページはMeta Threads OAuthのコールバック用です。URLに <code>code=...</code> が付いていれば成功です。</p>
+        <div class="status" id="status">URLを確認中です...</div>
+        <textarea id="payload" readonly></textarea>
+      </section>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+      const payload = document.getElementById("payload");
+      const status = document.getElementById("status");
+
+      if (code) {
+        status.textContent = "認可コードを受け取りました。code の値を次の手順で使います。";
+        payload.value = code;
+      } else if (error) {
+        status.textContent = "エラーが返されました。error と URL 全体を確認してください。";
+        payload.value = window.location.href;
+      } else {
+        status.textContent = "まだ code は付いていません。Metaの認証URLからこのページに戻して使います。";
+        payload.value = window.location.href;
+      }
+    </script>
+  </body>
+</html>
